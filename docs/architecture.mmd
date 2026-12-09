@@ -1,0 +1,47 @@
+%% Kapalı Döngü Sistem Mimarisi — Adaptif Trafik Sinyal Kontrol Sistemi
+%% Akış: SUMO -> sumo-bridge -> Kafka (traffic.raw) -> Spark -> Kafka (traffic.metrics)
+%%       -> decision-service -> Kafka (traffic.control) -> sumo-bridge -> SUMO
+%% İzleme: traffic.raw / traffic.metrics / traffic.events -> ClickHouse -> Grafana
+
+flowchart TB
+    subgraph SIM["Simülasyon Katmanı"]
+        SUMO["SUMO Simülasyonu<br/>OSM Ağı · J1, J2, J3<br/>normal / ns_prio / ew_prio"]
+        BRIDGE["sumo-bridge<br/>Python 3.11 + TraCI<br/>(Tek TraCI İstemcisi)"]
+    end
+
+    subgraph STREAM["Akış ve Analiz Katmanı"]
+        K_RAW[("Kafka Topic<br/>traffic.raw<br/>(1 sim-sn · şerit bazlı)")]
+        SPARK["Spark Structured Streaming<br/>10 sn Pencere · 2 sn Watermark<br/>1 sn Trigger · Yalnızca Metrik"]
+        K_MET[("Kafka Topic<br/>traffic.metrics<br/>(pencere × kavşak × yön)")]
+    end
+
+    subgraph CTRL["Karar ve Kontrol Katmanı"]
+        DEC["decision-service<br/>Kural Tabanlı (ML/RL Yok)<br/>Eşik · N_CONSEC · Hysteresis · MIN_HOLD"]
+        K_CTRL[("Kafka Topic<br/>traffic.control<br/>(plan değişikliği komutu)")]
+        K_EVT[("Kafka Topic<br/>traffic.events<br/>(uygulama onayı & gecikme)")]
+    end
+
+    subgraph OBS["Depolama ve İzleme Katmanı"]
+        CH[("ClickHouse<br/>DB: traffic<br/>raw · metrics · decisions")]
+        GRAF["Grafana<br/>Canlı Dashboard<br/>http://localhost:3000"]
+    end
+
+    %% Kapalı kontrol döngüsü
+    SUMO -- "Şerit metrikleri<br/>(halting, speed, occ, wait, veh)" --> BRIDGE
+    BRIDGE -- "JSON (key=tls_id)<br/>ts_wall (t0)" --> K_RAW
+    K_RAW --> SPARK
+    SPARK -- "JSON (key=tls_id)<br/>emitted_at (t1)" --> K_MET
+    K_MET --> DEC
+    DEC -- "adaptive mod<br/>decided_at (t2)" --> K_CTRL
+    K_CTRL -- "non-blocking poll" --> BRIDGE
+    BRIDGE -- "trafficlight.setProgram()" --> SUMO
+
+    %% Olay / onay akışı
+    BRIDGE -- "applied=true<br/>applied_at (t3)" --> K_EVT
+    DEC -. "fixed mod (applied=false)" .-> K_EVT
+
+    %% ClickHouse Kafka Engine + Materialized View
+    K_RAW -. "Kafka Engine + MV" .-> CH
+    K_MET -. "Kafka Engine + MV" .-> CH
+    K_EVT -. "Kafka Engine + MV" .-> CH
+    CH -- "SQL / ClickHouse Datasource" --> GRAF

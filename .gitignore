@@ -1,0 +1,44 @@
+# Ortam değişkenleri (hassas veya makineye özel ayarlar)
+.env
+.env.local
+
+# Deney ham çıktıları (büyük XML dosyaları; özet CSV ve grafikler tutulabilir)
+results/**/tripinfo.xml
+results/**/summary.xml
+results/**/queue.xml
+results/raw/
+*.xml.gz
+
+# Spark checkpoint ve geçici çalışma dizinleri
+checkpoints/
+**/checkpoint/
+**/checkpoints/
+spark-warehouse/
+derby.log
+metastore_db/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Loglar ve geçici dosyalar
+*.log
+*.tmp
+*.bak
+logs/
+
+# İşletim sistemi ve IDE dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

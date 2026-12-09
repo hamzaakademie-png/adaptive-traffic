@@ -1,0 +1,275 @@
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: traffic-kafka
+    restart: unless-stopped
+    ports:
+      - "19092:19092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:19092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+    volumes:
+      - kafka_data:/tmp/kraft-combined-logs
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1",
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 25s
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+    networks:
+      - traffic-net
+
+  kafka-init:
+    image: apache/kafka:3.8.0
+    container_name: traffic-kafka-init
+    restart: "no"
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP:-kafka:9092}
+      TOPIC_RAW: ${TOPIC_RAW:-traffic.raw}
+      TOPIC_METRICS: ${TOPIC_METRICS:-traffic.metrics}
+      TOPIC_CONTROL: ${TOPIC_CONTROL:-traffic.control}
+      TOPIC_EVENTS: ${TOPIC_EVENTS:-traffic.events}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        for topic in "$$TOPIC_RAW" "$$TOPIC_METRICS" "$$TOPIC_CONTROL" "$$TOPIC_EVENTS"; do
+          echo "Creating topic: $$topic"
+          /opt/kafka/bin/kafka-topics.sh \
+            --bootstrap-server "$$KAFKA_BOOTSTRAP" \
+            --create --if-not-exists \
+            --topic "$$topic" \
+            --partitions 3 \
+            --replication-factor 1
+        done
+        echo "Active topics:"
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server "$$KAFKA_BOOTSTRAP" --list
+    deploy:
+      resources:
+        limits:
+          memory: 384m
+    networks:
+      - traffic-net
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: traffic-clickhouse
+    restart: unless-stopped
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-traffic}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-default}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    volumes:
+      - ./clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - clickhouse_data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:8123/ping",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          memory: 1536m
+    networks:
+      - traffic-net
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: traffic-grafana
+    restart: unless-stopped
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      GF_INSTALL_PLUGINS: grafana-clickhouse-datasource
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+    networks:
+      - traffic-net
+
+  spark:
+    build:
+      context: ./services/spark_job
+      dockerfile: Dockerfile
+    container_name: traffic-spark
+    restart: unless-stopped
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP:-kafka:9092}
+      TOPIC_RAW: ${TOPIC_RAW:-traffic.raw}
+      TOPIC_METRICS: ${TOPIC_METRICS:-traffic.metrics}
+      WINDOW_SEC: ${WINDOW_SEC:-10}
+      WATERMARK_SEC: ${WATERMARK_SEC:-2}
+      TRIGGER_SEC: ${TRIGGER_SEC:-1}
+      NETWORK_DIR: ${NETWORK_DIR:-networks/izmit}
+      SPARK_MASTER: ${SPARK_MASTER:-local[2]}
+      SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-1g}
+      SPARK_SHUFFLE_PARTITIONS: ${SPARK_SHUFFLE_PARTITIONS:-4}
+      CHECKPOINT_DIR: /app/checkpoints/{run_id}
+      RUN_ID: ${RUN_ID:-}
+      CLEAN_CHECKPOINT_ON_START: ${CLEAN_CHECKPOINT_ON_START:-false}
+      STARTING_OFFSETS: ${STARTING_OFFSETS:-latest}
+    volumes:
+      - ./networks:/app/networks:ro
+      - spark_checkpoints:/app/checkpoints
+    deploy:
+      resources:
+        limits:
+          memory: 2048m
+    networks:
+      - traffic-net
+
+  decision:
+    build:
+      context: ./services/decision
+      dockerfile: Dockerfile
+    container_name: traffic-decision
+    restart: unless-stopped
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NETWORK_DIR: ${NETWORK_DIR:-networks/izmit}
+      SCENARIO: ${SCENARIO:-s1_surge}
+      SEED: ${SEED:-1}
+      CONTROL_MODE: ${CONTROL_MODE:-adaptive}
+      RUN_ID: ${RUN_ID:-}
+      KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP:-kafka:9092}
+      TOPIC_METRICS: ${TOPIC_METRICS:-traffic.metrics}
+      TOPIC_CONTROL: ${TOPIC_CONTROL:-traffic.control}
+      TOPIC_EVENTS: ${TOPIC_EVENTS:-traffic.events}
+      Q_HIGH: ${Q_HIGH:-20}
+      Q_HIGH_EXIT: ${Q_HIGH_EXIT:-14}
+      N_CONSEC: ${N_CONSEC:-3}
+      MIN_HOLD_SEC: ${MIN_HOLD_SEC:-60}
+    volumes:
+      - ./networks:/app/networks:ro
+    deploy:
+      resources:
+        limits:
+          memory: 384m
+    networks:
+      - traffic-net
+
+  sumo-bridge:
+    build:
+      context: ./services/sumo_bridge
+      dockerfile: Dockerfile
+    restart: "no"
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      spark:
+        condition: service_started
+      decision:
+        condition: service_started
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NETWORK_DIR: ${NETWORK_DIR:-networks/izmit}
+      SCENARIO: ${SCENARIO:-s1_surge}
+      SEED: ${SEED:-1}
+      CONTROL_MODE: ${CONTROL_MODE:-adaptive}
+      SIM_SPEED: ${SIM_SPEED:-5}
+      SIM_END: ${SIM_END:-3600}
+      RUN_ID: ${RUN_ID:-}
+      KAFKA_BOOTSTRAP: ${KAFKA_BOOTSTRAP:-kafka:9092}
+      TOPIC_RAW: ${TOPIC_RAW:-traffic.raw}
+      TOPIC_CONTROL: ${TOPIC_CONTROL:-traffic.control}
+      TOPIC_EVENTS: ${TOPIC_EVENTS:-traffic.events}
+      RESULTS_DIR: /app/results
+    volumes:
+      - ./networks:/app/networks:ro
+      - ./results:/app/results
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+    networks:
+      - traffic-net
+
+volumes:
+  kafka_data:
+  clickhouse_data:
+  grafana_data:
+  spark_checkpoints:
+
+networks:
+  traffic-net:
+    driver: bridge
