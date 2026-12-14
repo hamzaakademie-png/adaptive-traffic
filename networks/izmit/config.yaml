@@ -1,0 +1,152 @@
+network:
+  name: izmit
+  description: İzmit merkez Gazi Mustafa Kemal Bulvarı koridoru (3 ardışık sinyalize
+    kavşak)
+  bbox:
+    south: 40.764
+    west: 29.9525
+    north: 40.7705
+    east: 29.9705
+  net_file: net.net.xml
+  tls_programs_file: tls_programs.add.xml
+tls_ids:
+- J1
+- J2
+- J3
+approach_groups:
+  ns:
+  - N
+  - S
+  ew:
+  - E
+  - W
+programs:
+  normal:
+    ns_green_sec: 30
+    ew_green_sec: 30
+    yellow_sec: 3
+  ns_prio:
+    ns_green_sec: 40
+    ew_green_sec: 20
+    yellow_sec: 3
+  ew_prio:
+    ns_green_sec: 20
+    ew_green_sec: 40
+    yellow_sec: 3
+thresholds:
+  low_queue_max: 2.5
+  low_wait_max: 40.0
+  q_high: 7.0
+  q_high_exit: 4.0
+  wait_high: 150.0
+  wait_high_exit: 90.0
+  n_consec: 2
+  min_hold_sec: 120
+  smoothing_windows: 6
+  direction_ratio: 1.3
+  flip_q_high: 12.0
+  flip_ratio: 1.8
+scenarios:
+  s0_normal:
+    sumocfg: s0_normal.sumocfg
+    route_file: scenarios/s0_normal.rou.xml
+    description: Tüm yönlerde dengeli 1 saatlik normal trafik akışı
+  s1_surge:
+    sumocfg: s1_surge.sumocfg
+    route_file: scenarios/s1_surge.rou.xml
+    description: 900-1800 sn arası ana koridorda (D-B) 2.5-3x ani talep artışı
+  s2_closure:
+    sumocfg: s2_closure.sumocfg
+    route_file: scenarios/s2_closure.rou.xml
+    description: 900-2400 sn arası J2 kavşağında yan yoldan (K-G Adnan Menderes Blv.)
+      yoğun katılım ve şerit daralması
+junctions:
+  J1:
+    name: Gazi Mustafa Kemal Blv. x Kavaklar Cd.
+    original_tls_id: joinedS_2043023758_9586504499_9586504502
+    coordinates:
+      lat: 40.767188
+      lon: 29.955662
+    programs:
+    - normal
+    - ns_prio
+    - ew_prio
+    default_program: normal
+    lane_approaches:
+      -206422736#2_0: N
+      193786250#2_0: W
+      193786250#2_1: W
+      206145855#4_0: E
+      206145855#4_1: E
+      206422734#12_0: S
+      206422736#0_0: S
+    approaches:
+      N:
+      - -206422736#2_0
+      S:
+      - 206422734#12_0
+      - 206422736#0_0
+      E:
+      - 206145855#4_0
+      - 206145855#4_1
+      W:
+      - 193786250#2_0
+      - 193786250#2_1
+  J2:
+    name: Gazi Mustafa Kemal Blv. x Adnan Menderes Blv.
+    original_tls_id: cluster_1823532836_2161447957_2161447964_2161447965_#4more
+    coordinates:
+      lat: 40.767259
+      lon: 29.958
+    programs:
+    - normal
+    - ns_prio
+    - ew_prio
+    default_program: normal
+    lane_approaches:
+      1154015686#3_0: S
+      193786250#7_0: W
+      193786250#7_1: W
+      206145868#8_0: N
+      228663719#13_0: E
+      228663719#13_1: E
+    approaches:
+      N:
+      - 206145868#8_0
+      S:
+      - 1154015686#3_0
+      E:
+      - 228663719#13_0
+      - 228663719#13_1
+      W:
+      - 193786250#7_0
+      - 193786250#7_1
+  J3:
+    name: Gazi Mustafa Kemal Blv. x Şehit Selçuk Gökdağ Sk.
+    original_tls_id: cluster_13584503354_13584503355_2161448000_2161448007_#2more
+    coordinates:
+      lat: 40.767811
+      lon: 29.963076
+    programs:
+    - normal
+    - ns_prio
+    - ew_prio
+    default_program: normal
+    lane_approaches:
+      -228516547#1_0: N
+      171298028#5_0: W
+      171298028#5_1: W
+      206145951#0_0: S
+      228663719#6_0: E
+      228663719#6_1: E
+    approaches:
+      N:
+      - -228516547#1_0
+      S:
+      - 206145951#0_0
+      E:
+      - 228663719#6_0
+      - 228663719#6_1
+      W:
+      - 171298028#5_0
+      - 171298028#5_1

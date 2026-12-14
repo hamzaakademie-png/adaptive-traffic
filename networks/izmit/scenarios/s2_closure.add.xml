@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S2 Bozulma: J2 girişinde 900-2400 sn arası sağ şerit (193786250#7_0) kapanması -->
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <rerouter id="j2_lane_closure" edges="193786250#7">
+        <interval begin="900" end="2400">
+            <closingLaneReroute id="193786250#7_0" disallow="passenger"/>
+        </interval>
+    </rerouter>
+</additional>

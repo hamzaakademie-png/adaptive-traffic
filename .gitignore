@@ -42,3 +42,6 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# netconvert ara çıktısı (scripts/build_izmit.py yeniden üretir)
+networks/**/net_raw.net.xml

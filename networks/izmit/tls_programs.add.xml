@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+    <tlLogic id="J3" type="static" programID="normal" offset="0">
+        <phase duration="30" state="GGGgrrrGGGgrrr" />
+        <phase duration="3" state="yyyyrrryyyyrrr" />
+        <phase duration="30" state="rrrrGGgrrrrGGg" />
+        <phase duration="3" state="rrrryyyrrrryyy" />
+    </tlLogic>
+    <tlLogic id="J3" type="static" programID="ns_prio" offset="0">
+        <phase duration="20" state="GGGgrrrGGGgrrr" />
+        <phase duration="3" state="yyyyrrryyyyrrr" />
+        <phase duration="40" state="rrrrGGgrrrrGGg" />
+        <phase duration="3" state="rrrryyyrrrryyy" />
+    </tlLogic>
+    <tlLogic id="J3" type="static" programID="ew_prio" offset="0">
+        <phase duration="40" state="GGGgrrrGGGgrrr" />
+        <phase duration="3" state="yyyyrrryyyyrrr" />
+        <phase duration="20" state="rrrrGGgrrrrGGg" />
+        <phase duration="3" state="rrrryyyrrrryyy" />
+    </tlLogic>
+    <tlLogic id="J2" type="static" programID="normal" offset="0">
+        <phase duration="30" state="GGGgrrrGGGgrrr" />
+        <phase duration="4" state="yyyyrrryyyyrrr" />
+        <phase duration="30" state="rrrrGGgrrrrGGg" />
+        <phase duration="4" state="rrrryyyrrrryyy" />
+    </tlLogic>
+    <tlLogic id="J2" type="static" programID="ns_prio" offset="0">
+        <phase duration="20" state="GGGgrrrGGGgrrr" />
+        <phase duration="4" state="yyyyrrryyyyrrr" />
+        <phase duration="40" state="rrrrGGgrrrrGGg" />
+        <phase duration="4" state="rrrryyyrrrryyy" />
+    </tlLogic>
+    <tlLogic id="J2" type="static" programID="ew_prio" offset="0">
+        <phase duration="40" state="GGGgrrrGGGgrrr" />
+        <phase duration="4" state="yyyyrrryyyyrrr" />
+        <phase duration="20" state="rrrrGGgrrrrGGg" />
+        <phase duration="4" state="rrrryyyrrrryyy" />
+    </tlLogic>
+    <tlLogic id="J1" type="static" programID="normal" offset="0">
+        <phase duration="30" state="rrGGGGGGG" />
+        <phase duration="4" state="rryyyGGGG" />
+        <phase duration="30" state="GGrrrGGGG" />
+        <phase duration="4" state="yyrrrGGGG" />
+    </tlLogic>
+    <tlLogic id="J1" type="static" programID="ns_prio" offset="0">
+        <phase duration="20" state="rrGGGGGGG" />
+        <phase duration="4" state="rryyyGGGG" />
+        <phase duration="40" state="GGrrrGGGG" />
+        <phase duration="4" state="yyrrrGGGG" />
+    </tlLogic>
+    <tlLogic id="J1" type="static" programID="ew_prio" offset="0">
+        <phase duration="40" state="rrGGGGGGG" />
+        <phase duration="4" state="rryyyGGGG" />
+        <phase duration="20" state="GGrrrGGGG" />
+        <phase duration="4" state="yyrrrGGGG" />
+    </tlLogic>
+</additional>
