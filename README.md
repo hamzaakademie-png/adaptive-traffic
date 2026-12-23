@@ -107,11 +107,14 @@ Sistem ayağa kalktığında Grafana otomatik olarak ClickHouse veri kaynağı v
 
 Dashboard panelleri:
 1. Kavşakların (`J1`, `J2`, `J3`) anlık yoğunluk durumu (seviye rengiyle)
-2. Her kavşakta aktif sinyal planı (`normal` / `ns_prio` / `ew_prio`)
-3. Kuyruk uzunluğu ve bekleme süresi zaman serisi
-4. Sinyal planı değişikliklerinin zaman çizelgesi
-5. Uçtan uca gecikme (`applied_at - window_last_ts`) ve ara adım kırılımı
-6. Kayıt/saniye (sistem sağlığı ve akış sürekliliği)
+2. Her kavşakta seçili sinyal planı (`normal` / `ns_prio` / `ew_prio`)
+3. Kuyruk uzunluğu zaman serisi
+4. Bekleme süresi zaman serisi
+5. Kontrol değişiklikleri zaman çizelgesi
+6. Son kontrol kararları tablosu
+7. Uçtan uca gecikme (`applied_at - window_last_ts`) ve ara adımlar
+8. Kayıt/saniye (sistem sağlığı)
+9. Uçtan uca gecikme dağılımı (ortalama / p50 / p95)
 
 ---
 
@@ -133,15 +136,23 @@ Tüm çalışma parametreleri `.env` dosyası üzerinden yönetilir (koda sabitl
 
 ### Tek Bir Koşuyu Özelleştirerek Çalıştırma
 
+Karar servisi modu ve koşu kimliğini yalnızca kendi açılışında okur; bu yüzden her koşudan önce `spark` ve `decision` yeniden başlatılır. Simülasyonu başlatmadan önce `docker compose logs spark decision` ile iki servisin hazır olduğunu kontrol edin.
+
 **Linux / macOS (Bash):**
 ```bash
-SCENARIO=s1_surge CONTROL_MODE=adaptive SEED=2 docker compose run --rm sumo-bridge
+export SCENARIO=s1_surge CONTROL_MODE=adaptive SEED=2 RUN_ID=s1_surge_adaptive_seed2
+CLEAN_CHECKPOINT_ON_START=true docker compose up -d --force-recreate --no-deps spark decision
+docker compose run --rm sumo-bridge
+unset SCENARIO CONTROL_MODE SEED RUN_ID
 ```
 
 **Windows (PowerShell):**
 ```powershell
-$env:SCENARIO="s1_surge"; $env:CONTROL_MODE="adaptive"; $env:SEED="2"
+$env:SCENARIO="s1_surge"; $env:CONTROL_MODE="adaptive"; $env:SEED="2"; $env:RUN_ID="s1_surge_adaptive_seed2"
+$env:CLEAN_CHECKPOINT_ON_START="true"
+docker compose up -d --force-recreate --no-deps spark decision
 docker compose run --rm sumo-bridge
+Remove-Item Env:SCENARIO, Env:CONTROL_MODE, Env:SEED, Env:RUN_ID, Env:CLEAN_CHECKPOINT_ON_START
 ```
 
 ### Görsel Simülasyon (`sumo-gui` ile Canlı İzleme — Windows)
@@ -179,10 +190,10 @@ Her koşu sonunda SUMO çıktıları (`tripinfo.xml`, `summary.xml`, `queue.xml`
 ### 2. Karşılaştırmalı Analiz ve Grafik Üretimi
 
 ```bash
-python analysis/compare.py --seeds 4,5,6
+python analysis/compare.py --seeds 4,5,6 --output-dir analysis/output
 ```
 
-Bu komut XML çıktıları ile ClickHouse tablolarını birleştirerek senaryo bazında 3 seed ortalaması ± standart sapma, yüzde iyileşme tabloları (CSV) ve karşılaştırma grafiklerini `results/` klasörüne üretir.
+Bu komut XML çıktıları ile ClickHouse tablolarını birleştirerek senaryo bazında 3 seed ortalaması ± standart sapma, yüzde iyileşme tabloları (CSV) ve karşılaştırma grafiklerini `analysis/output/` klasörüne üretir.
 
 ---
 
@@ -230,9 +241,9 @@ adaptive-traffic/
 ├── clickhouse/init.sql
 ├── grafana/provisioning/ (datasources/, dashboards/)
 ├── experiments/       (run_all.sh, run_all.ps1, run_gui.ps1)
-├── analysis/          (compare.py)
-├── results/           (özet tablolar ve grafikler)
-└── docs/              (architecture.mmd, architecture.png, report.pdf, ...)
+├── analysis/          (compare.py, output/: özet tablolar ve grafikler)
+├── results/           (koşuların ham SUMO çıktıları; repoya eklenmez)
+└── docs/              (architecture.mmd, architecture.png, rapor.md, ...)
 ```
 
 ---

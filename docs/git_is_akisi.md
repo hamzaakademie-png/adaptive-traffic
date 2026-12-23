@@ -4,41 +4,31 @@ Bu rehber, proje geliştirme süresince repo düzenini, ekip içi katkının den
 
 ---
 
-## 1. Dal (Branch) ve Pull Request Stratejisi
+## 1. Dal (Branch) Düzeni
 
-- **`main` dalı korumalıdır:** Doğrudan `main` üzerine push atılmaz.
-- Her görev veya faz parçası için `main` dalından yeni bir özellik dalı açılır:
-  - `feature/network-izmit`
-  - `feature/docker-infra`
-  - `feature/sumo-bridge`
-  - `feature/spark-metrics`
-  - `feature/decision-service`
-  - `feature/clickhouse-grafana`
-  - `feature/experiments-analysis`
-  - `docs/readme-report`
-- İş bittiğinde Pull Request (PR) açılır; en az bir başka ekip üyesi gözden geçirip onayladıktan sonra `main` dalına birleştirilir.
-- Büyük ve tek parça PR'lar yerine küçük, test edilebilir ve tek sorumluluğa odaklanan PR'lar tercih edilir.
+- Geliştirme tek repo üzerinde ve tek dalda (`main`) yürütülür; ayrı özellik dalı veya Pull Request kullanılmamıştır.
+- Her commit tek bir parçayı (bir servis dosyası, bir betik, bir belge) içerir; böylece geçmişten neyin ne zaman eklendiği okunabilir.
+- Push'tan önce uzaktaki değişiklikler alınır:
+  ```bash
+  git pull --rebase origin main
+  git push origin main
+  ```
 
 ---
 
 ## 2. Commit Mesaj Stili
 
-Conventional Commits benzeri kısa ve açıklayıcı Türkçe/İngilizce tek satırlık özetler kullanılır:
+Kısa, Türkçe ve tek satırlık özetler kullanılır. Mesaj önce ilgili parçayı, sonra yapılan işi söyler:
 
 ```text
-<tip>(<kapsam>): <kısa açıklama>
+<parça>: <kısa açıklama>
 ```
 
-**Örnekler:**
-- `feat(bridge): lane metriklerini Kafka'ya gönder`
-- `fix(spark): watermark süresini config'ten oku`
-- `feat(decision): hysteresis ve minimum bekleme kontrolü eklendi`
-- `feat(grafana): ClickHouse datasource ve dashboard provisioning eklendi`
-- `docs(readme): çalıştırma adımları eklendi`
-- `chore(docker): sabit imaj sürümleri ve sağlık kontrolleri tanımlandı`
+**Repodan örnekler:**
+- `SUMO köprüsü: TraCI ile şerit verisini Kafka'ya yayınlama ve kontrol komutlarını uygulama`
+- `README: çalıştırma adımları, deney ve görsel simülasyon komutları`
 
 ---
-
 ## 3. Üyeler Arası Dengeli Commit Uyarısı
 
 > **Kritik Kural (0 Alma Sebebi):** Commit sayısı ekip üyesi sayısına orantılı ve proje takvimine (6–25 Aralık) yayılı olmalıdır. Son gün tek bir kişinin tüm projeyi tek seferde push'laması veya ayrı geliştirilen kodların son anda yapıştırılması proje değerlendirmesinde **0 alma sebebidir**.
@@ -50,18 +40,14 @@ Conventional Commits benzeri kısa ve açıklayıcı Türkçe/İngilizce tek sat
   git shortlog -sn --all
   ```
 
-### Örnek Ekip İş Bölümü
+### Ekip İş Bölümü (2 Kişi)
 
-| Üye | Sorumluluk Alanı (3 Kişilik Ekip) |
+| Üye | Sorumluluk Alanı |
 |---|---|
-| **Üye A** | SUMO ağı (`networks/`), senaryolar, `sumo-bridge`, deney koşucusu (`experiments/`) |
-| **Üye B** | Docker Compose, Kafka, Spark işi (`spark_job/`), ClickHouse şeması (`clickhouse/`) |
-| **Üye C** | Karar servisi (`decision/`), Grafana provisioning, analiz betikleri (`analysis/`), rapor |
-
-*(2 kişilik ekipte B ve C sorumlulukları paylaşılır. `README.md` ve final raporu tüm üyelerin katkısıyla tamamlanır.)*
+| **Üye A** | SUMO ağı ve senaryolar (`networks/`), `sumo_bridge`, `decision`, Docker Compose, deney betikleri (`experiments/`), `README.md` |
+| **Üye B** | Spark işi (`spark_job/`), ClickHouse şeması (`clickhouse/`), Grafana (`grafana/`), analiz (`analysis/`), final raporu |
 
 ---
-
 ## 4. Temiz Klon Testi Adımları (Teslimden Önce Zorunlu)
 
 Teslimden önce (özellikle 25 Aralık sabahı tampon günde) tercihen projeyi daha önce çalıştırmamış başka bir bilgisayarda veya tamamen temiz bir klasörde aşağıdaki adımlar uygulanır:
@@ -107,7 +93,7 @@ docker compose up -d --build
    `raw` ve `metrics` (adaptif veya yoğun senaryoda `decisions`) satır sayılarının arttığını doğrulayın.
 4. **Grafana erişimi:**
    - Tarayıcıda `http://localhost:3000` adresini açın (`admin` / `admin`).
-   - Provisioned dashboard'un elle veri kaynağı eklemeden otomatik yüklendiğini ve 6 zorunlu panelin canlı veri gösterdiğini doğrulayın.
+   - Provisioned dashboard'un elle veri kaynağı eklemeden otomatik yüklendiğini ve 9 panelin canlı veri gösterdiğini doğrulayın.
 5. **Temizlik:**
    ```bash
    docker compose down -v

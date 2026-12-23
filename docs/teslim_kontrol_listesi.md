@@ -38,7 +38,7 @@
 - [ ] **İntihal yok:** Kod, mimari diyagram ve rapor metni özgün; kullanılan açık kaynak araçlar kaynakçada belirtildi
 - [ ] **Orantılı commit:** `git shortlog -sn` çıktısında commit sayıları **ekip üyesi sayısına orantılı** ve düzenli; son gün tek kişinin toplu push'u yok
 - [ ] **README anonimliği:** `README.md` içinde hiçbir isim veya öğrenci numarası geçmiyor
-- [ ] **Ortak geliştirme:** Ayrı ayrı proje birleştirme değil, tek repo üzerinde `feature/*` dalları ve PR'lar üzerinden geliştirildi
+- [ ] **Ortak geliştirme:** Ayrı ayrı proje birleştirme değil, tek repo üzerinde, `main` dalında ortak geliştirildi
 
 ---
 
