@@ -129,7 +129,7 @@ Tüm çalışma parametreleri `.env` dosyası üzerinden yönetilir (koda sabitl
 | `SIM_SPEED` | `5` | Simülasyon hız çarpanı (`1 sim-sn = 1/SIM_SPEED gerçek sn`) |
 | `SIM_END` | `3600` | Simülasyon süresi (sim-saniye) |
 | `WINDOW_SEC` / `WATERMARK_SEC` / `TRIGGER_SEC` | `10` / `2` / `1` | Spark pencere, watermark ve trigger süreleri (sn) |
-| `Q_HIGH` / `Q_HIGH_EXIT` / `N_CONSEC` / `MIN_HOLD_SEC` | `20` / `14` / `3` / `60` | Karar servisi eşik, hysteresis, ardışık pencere ve min. bekleme |
+| `Q_HIGH` / `Q_HIGH_EXIT` / `N_CONSEC` / `MIN_HOLD_SEC` | `7.0` / `4.0` / `2` / `120` *(kaynak: `config.yaml`)* | Karar servisi eşik, hysteresis, ardışık pencere ve min. bekleme (kaynak `networks/izmit/config.yaml`, ortam değişkeni ayarlanırsa ezer) |
 
 ### Tek Bir Koşuyu Özelleştirerek Çalıştırma
 
@@ -144,11 +144,21 @@ $env:SCENARIO="s1_surge"; $env:CONTROL_MODE="adaptive"; $env:SEED="2"
 docker compose run --rm sumo-bridge
 ```
 
+### Görsel Simülasyon (`sumo-gui` ile Canlı İzleme — Windows)
+
+Kafka, Spark, karar servisi, ClickHouse ve Grafana Docker'da çalışırken simülasyonu yerel `sumo-gui` penceresinde canlı izlemek için:
+
+```powershell
+.\experiments\run_gui.ps1
+# Özel senaryo/mod/seed ile:
+.\experiments\run_gui.ps1 -Scenario s2_closure -Mode adaptive -Seed 4
+```
+
 ---
 
 ## Tüm Deneyleri Koşma ve Analiz
 
-Deney matrisi **3 senaryo** (`s0_normal`, `s1_surge`, `s2_closure`) × **2 mod** (`fixed`, `adaptive`) × **3 seed** (`1`, `2`, `3`) = **18 koşu** içerir. `SIM_SPEED=5` ve `SIM_END=3600` ayarlarıyla her koşu yaklaşık 12 dakika, tüm set yaklaşık 4 saat sürer.
+Deney matrisi **3 senaryo** (`s0_normal`, `s1_surge`, `s2_closure`) × **2 mod** (`fixed`, `adaptive`) × **3 seed** (`4`, `5`, `6`) = **18 koşu** içerir *(karar eşikleri seed 1 ve 2 ile ayarlandığı için resmi ölçümde görülmemiş seed 4, 5, 6 kullanılır)*. `SIM_SPEED=5` ve `SIM_END=3600` ayarlarıyla her koşu yaklaşık 12 dakika, tüm set yaklaşık 4 saat sürer.
 
 ### 1. Tüm Deneyleri Çalıştırma
 
@@ -169,7 +179,7 @@ Her koşu sonunda SUMO çıktıları (`tripinfo.xml`, `summary.xml`, `queue.xml`
 ### 2. Karşılaştırmalı Analiz ve Grafik Üretimi
 
 ```bash
-python analysis/compare.py
+python analysis/compare.py --seeds 4,5,6
 ```
 
 Bu komut XML çıktıları ile ClickHouse tablolarını birleştirerek senaryo bazında 3 seed ortalaması ± standart sapma, yüzde iyileşme tabloları (CSV) ve karşılaştırma grafiklerini `results/` klasörüne üretir.
@@ -193,7 +203,7 @@ Sistem, ağa özel tüm dosyaları `networks/<ag-adi>/` klasöründe tutar; yeni
      --output.street-names
    ```
 4. **Görsel kontrol ve ID sadeleştirme:** `sumo-gui` / `netedit` ile trafik ışıklarını doğrulayın ve kavşak ID'lerini (`J1`, `J2`, `J3`) sadeleştirin.
-5. **Sinyal planlarını tanımlayın:** `networks/<yeni-ag>/tls_programs.add.xml` içine her kavşak için `normal` (30/30 sn), `ns_prio` (45/20 sn) ve `ew_prio` (20/45 sn) planlarını sarı fazları (3–4 sn) koruyarak ekleyin.
+5. **Sinyal planlarını tanımlayın:** `networks/<yeni-ag>/tls_programs.add.xml` içine her kavşak için `normal` (30/30 sn), `ns_prio` (40/20 sn) ve `ew_prio` (20/40 sn) planlarını sarı fazları (3–4 sn) koruyarak ekleyin.
 6. **Ağ konfigürasyonunu yazın:** `networks/izmit/config.yaml` dosyasını kopyalayıp yeni kavşak ID'leri, şerit → yaklaşım yönü (`N`, `S`, `E`, `W`) eşlemeleri ve eşik değerlerini güncelleyin.
 7. **Senaryoları ekleyin:** `scenarios/` altına `s0_normal`, `s1_surge`, `s2_closure` rota (`.rou.xml`) ve `.sumocfg` dosyalarını yerleştirin (tüm akışlarda tekrarlanabilirlik için `probability` kullanın).
 8. **Ağı etkinleştirin:** `.env` dosyasında `NETWORK_DIR=networks/<yeni-ag>` olarak güncelleyin ve `docker compose up -d` ile başlatın.
@@ -219,7 +229,7 @@ adaptive-traffic/
 │   └── decision/      (Dockerfile, decision.py)
 ├── clickhouse/init.sql
 ├── grafana/provisioning/ (datasources/, dashboards/)
-├── experiments/       (run_all.sh, run_all.ps1)
+├── experiments/       (run_all.sh, run_all.ps1, run_gui.ps1)
 ├── analysis/          (compare.py)
 ├── results/           (özet tablolar ve grafikler)
 └── docs/              (architecture.mmd, architecture.png, report.pdf, ...)
