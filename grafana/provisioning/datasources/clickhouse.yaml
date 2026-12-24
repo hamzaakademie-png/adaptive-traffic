@@ -1,0 +1,20 @@
+apiVersion: 1
+
+datasources:
+  - name: ClickHouse
+    type: grafana-clickhouse-datasource
+    uid: clickhouse-traffic
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      defaultDatabase: traffic
+      host: clickhouse
+      port: 9000
+      protocol: native
+      username: default
+      dialTimeout: 10
+      queryTimeout: 60
+      tlsSkipVerify: true
+    secureJsonData:
+      password: ""
