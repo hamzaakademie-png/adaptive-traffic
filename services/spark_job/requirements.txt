@@ -1,0 +1,2 @@
+# pyspark (3.5.1), apache/spark:3.5.1-python3 taban imajinda kurulu gelir.
+PyYAML==6.0.2
