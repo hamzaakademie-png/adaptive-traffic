@@ -1,0 +1,11 @@
+scenario,scenario_label,metric,metric_label,unit,direction,fixed_mean,fixed_std,fixed_mean_std,adaptive_mean,adaptive_std,adaptive_mean_std,improvement_pct
+s1_surge,S1 Ani Talep,waiting_time_mean,Ort. Bekleme Suresi,sn/arac,lower_is_better,65.0687,7.5099,65.07 ± 7.51,52.3992,1.6281,52.40 ± 1.63,19.47
+s1_surge,S1 Ani Talep,duration_mean,Ort. Seyahat Suresi,sn/arac,lower_is_better,156.9853,12.2023,156.99 ± 12.20,141.8173,2.2466,141.82 ± 2.25,9.66
+s1_surge,S1 Ani Talep,time_loss_mean,Ort. Zaman Kaybi (timeLoss),sn/arac,lower_is_better,99.8506,11.1329,99.85 ± 11.13,85.3533,2.0968,85.35 ± 2.10,14.52
+s1_surge,S1 Ani Talep,waiting_count_mean,Ort. Durus Sayisi,durus/arac,lower_is_better,2.3717,0.265,2.37 ± 0.26,2.0927,0.1164,2.09 ± 0.12,11.76
+s1_surge,S1 Ani Talep,throughput_veh_per_hour,Throughput,arac/saat,higher_is_better,4016.1156,85.106,4016.12 ± 85.11,3964.1011,72.8145,3964.10 ± 72.81,-1.3
+s1_surge,S1 Ani Talep,queue_xml_mean,Ort. Kuyruk Uzunlugu (XML),m,lower_is_better,555.0931,51.0927,555.09 ± 51.09,451.939,14.1997,451.94 ± 14.20,18.58
+s1_surge,S1 Ani Talep,queue_xml_max,Maks. Kuyruk Uzunlugu (XML),m,lower_is_better,1987.46,32.5464,1987.46 ± 32.55,1659.3267,22.211,1659.33 ± 22.21,16.51
+s1_surge,S1 Ani Talep,ch_queue_avg,Ort. Kuyruk (ClickHouse),arac,lower_is_better,1.0342,0.0337,1.03 ± 0.03,0.9896,0.0541,0.99 ± 0.05,4.31
+s1_surge,S1 Ani Talep,ch_queue_max,Maks. Kuyruk (ClickHouse),arac,lower_is_better,12.6667,1.1547,12.67 ± 1.15,12.6667,1.1547,12.67 ± 1.15,0.0
+s1_surge,S1 Ani Talep,ch_speed_avg,Ort. Hiz (ClickHouse),m/sn,higher_is_better,10.8721,0.0322,10.87 ± 0.03,11.2393,0.1346,11.24 ± 0.13,3.38

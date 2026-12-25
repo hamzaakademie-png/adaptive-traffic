@@ -1,0 +1,7 @@
+run_id,active_wall_secs,total_records,rps_avg,rps_p50,rps_p95
+s1_surge_adaptive_seed4,722,68400,94.74,95,95
+s1_surge_adaptive_seed5,722,68400,94.74,95,95
+s1_surge_adaptive_seed6,723,68400,94.61,95,95
+s1_surge_fixed_seed4,722,68400,94.74,95,95
+s1_surge_fixed_seed5,722,68400,94.74,95,95
+s1_surge_fixed_seed6,723,68400,94.61,95,95

@@ -1,0 +1,7 @@
+run_id,mode,seed,loaded,inserted,not_entered,waiting_at_end,running_at_end,arrived,teleports_last,teleports_max,teleports_sum
+s1_surge_fixed_seed4,fixed,4,4200,4153,47,47,76,4077,3,3,3462
+s1_surge_fixed_seed5,fixed,5,4149,4124,25,25,74,4050,7,7,8850
+s1_surge_fixed_seed6,fixed,6,4026,3979,47,47,61,3918,3,3,1958
+s1_surge_adaptive_seed4,adaptive,4,4200,4095,105,105,79,4016,9,9,10541
+s1_surge_adaptive_seed5,adaptive,5,4149,4065,84,84,72,3993,9,9,11416
+s1_surge_adaptive_seed6,adaptive,6,4026,3940,86,86,60,3880,13,13,15396
