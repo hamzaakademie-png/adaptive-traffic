@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SAHTE / MOCK TEST VERISI - GERCEK SUMO CIKTISI DEGILDIR -->
+<tripinfos>
+    <tripinfo id="mock_veh_0" depart="0.00" arrival="101.52" duration="101.52" waitingTime="19.01" waitingCount="1" timeLoss="23.52"/>
+    <tripinfo id="mock_veh_1" depart="10.00" arrival="113.27" duration="103.27" waitingTime="17.95" waitingCount="1" timeLoss="23.01"/>
+    <tripinfo id="mock_veh_2" depart="20.00" arrival="113.76" duration="93.76" waitingTime="19.57" waitingCount="1" timeLoss="24.26"/>
+    <tripinfo id="mock_veh_3" depart="30.00" arrival="120.13" duration="90.13" waitingTime="16.53" waitingCount="1" timeLoss="21.99"/>
+    <tripinfo id="mock_veh_4" depart="40.00" arrival="130.81" duration="90.81" waitingTime="18.99" waitingCount="2" timeLoss="21.74"/>
+    <tripinfo id="mock_veh_5" depart="50.00" arrival="142.29" duration="92.29" waitingTime="18.11" waitingCount="1" timeLoss="20.38"/>
+    <tripinfo id="mock_veh_6" depart="60.00" arrival="150.27" duration="90.27" waitingTime="15.16" waitingCount="1" timeLoss="23.29"/>
+    <tripinfo id="mock_veh_7" depart="70.00" arrival="167.87" duration="97.87" waitingTime="15.66" waitingCount="1" timeLoss="20.17"/>
+    <tripinfo id="mock_veh_8" depart="80.00" arrival="171.47" duration="91.47" waitingTime="18.25" waitingCount="1" timeLoss="22.43"/>
+    <tripinfo id="mock_veh_9" depart="90.00" arrival="180.20" duration="90.20" waitingTime="18.06" waitingCount="2" timeLoss="19.07"/>
+    <tripinfo id="mock_veh_10" depart="100.00" arrival="193.97" duration="93.97" waitingTime="15.84" waitingCount="1" timeLoss="21.40"/>
+    <tripinfo id="mock_veh_11" depart="110.00" arrival="210.60" duration="100.60" waitingTime="15.19" waitingCount="1" timeLoss="19.67"/>
+    <tripinfo id="mock_veh_12" depart="120.00" arrival="214.42" duration="94.42" waitingTime="19.67" waitingCount="1" timeLoss="18.42"/>
+    <tripinfo id="mock_veh_13" depart="130.00" arrival="230.71" duration="100.71" waitingTime="19.50" waitingCount="1" timeLoss="20.38"/>
+    <tripinfo id="mock_veh_14" depart="140.00" arrival="241.62" duration="101.62" waitingTime="19.77" waitingCount="1" timeLoss="19.44"/>
+    <tripinfo id="mock_veh_15" depart="150.00" arrival="237.15" duration="87.15" waitingTime="17.10" waitingCount="1" timeLoss="22.93"/>
+    <tripinfo id="mock_veh_16" depart="160.00" arrival="256.73" duration="96.73" waitingTime="17.17" waitingCount="1" timeLoss="20.55"/>
+    <tripinfo id="mock_veh_17" depart="170.00" arrival="259.57" duration="89.57" waitingTime="18.58" waitingCount="1" timeLoss="19.80"/>
+    <tripinfo id="mock_veh_18" depart="180.00" arrival="280.19" duration="100.19" waitingTime="18.19" waitingCount="2" timeLoss="23.02"/>
+    <tripinfo id="mock_veh_19" depart="190.00" arrival="278.20" duration="88.20" waitingTime="16.83" waitingCount="2" timeLoss="20.65"/>
+</tripinfos>

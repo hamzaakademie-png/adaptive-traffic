@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SAHTE / MOCK TEST VERISI - GERCEK SUMO CIKTISI DEGILDIR -->
+<summary>
+    <step time="0.00" loaded="0" inserted="0" running="0" waiting="0" ended="0" arrived="0"/>
+    <step time="600.00" loaded="302" inserted="302" running="74" waiting="0" ended="228" arrived="228"/>
+    <step time="1200.00" loaded="534" inserted="534" running="78" waiting="0" ended="456" arrived="456"/>
+    <step time="1800.00" loaded="766" inserted="766" running="82" waiting="0" ended="684" arrived="684"/>
+    <step time="2400.00" loaded="998" inserted="998" running="87" waiting="0" ended="911" arrived="911"/>
+    <step time="3000.00" loaded="1230" inserted="1230" running="91" waiting="0" ended="1139" arrived="1139"/>
+    <step time="3600.00" loaded="1392" inserted="1392" running="25" waiting="0" ended="1367" arrived="1367"/>
+</summary>

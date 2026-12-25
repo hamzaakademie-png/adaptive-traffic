@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SAHTE / MOCK TEST VERISI - GERCEK SUMO CIKTISI DEGILDIR -->
+<queue-export>
+    <data timestep="0.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.15" queueing_length="15.38"/>
+            <lane id="J2_N_0" queueing_time="9.89" queueing_length="19.78"/>
+            <lane id="J3_E_0" queueing_time="2.64" queueing_length="8.79"/>
+        </lanes>
+    </data>
+    <data timestep="180.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.42" queueing_length="16.04"/>
+            <lane id="J2_N_0" queueing_time="10.31" queueing_length="20.63"/>
+            <lane id="J3_E_0" queueing_time="2.75" queueing_length="9.17"/>
+        </lanes>
+    </data>
+    <data timestep="360.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.03" queueing_length="15.06"/>
+            <lane id="J2_N_0" queueing_time="9.68" queueing_length="19.37"/>
+            <lane id="J3_E_0" queueing_time="2.58" queueing_length="8.61"/>
+        </lanes>
+    </data>
+    <data timestep="540.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.43" queueing_length="16.08"/>
+            <lane id="J2_N_0" queueing_time="10.34" queueing_length="20.68"/>
+            <lane id="J3_E_0" queueing_time="2.76" queueing_length="9.19"/>
+        </lanes>
+    </data>
+    <data timestep="720.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.39" queueing_length="15.97"/>
+            <lane id="J2_N_0" queueing_time="10.27" queueing_length="20.53"/>
+            <lane id="J3_E_0" queueing_time="2.74" queueing_length="9.12"/>
+        </lanes>
+    </data>
+    <data timestep="900.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.14" queueing_length="15.35"/>
+            <lane id="J2_N_0" queueing_time="9.87" queueing_length="19.74"/>
+            <lane id="J3_E_0" queueing_time="2.63" queueing_length="8.77"/>
+        </lanes>
+    </data>
+    <data timestep="1080.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.93" queueing_length="17.32"/>
+            <lane id="J2_N_0" queueing_time="11.14" queueing_length="22.27"/>
+            <lane id="J3_E_0" queueing_time="2.97" queueing_length="9.90"/>
+        </lanes>
+    </data>
+    <data timestep="1260.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="29.23" queueing_length="73.09"/>
+            <lane id="J2_N_0" queueing_time="46.98" queueing_length="93.97"/>
+            <lane id="J3_E_0" queueing_time="12.53" queueing_length="41.76"/>
+        </lanes>
+    </data>
+    <data timestep="1440.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="27.46" queueing_length="68.64"/>
+            <lane id="J2_N_0" queueing_time="44.13" queueing_length="88.26"/>
+            <lane id="J3_E_0" queueing_time="11.77" queueing_length="39.23"/>
+        </lanes>
+    </data>
+    <data timestep="1620.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="27.14" queueing_length="67.84"/>
+            <lane id="J2_N_0" queueing_time="43.61" queueing_length="87.23"/>
+            <lane id="J3_E_0" queueing_time="11.63" queueing_length="38.77"/>
+        </lanes>
+    </data>
+    <data timestep="1800.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="32.13" queueing_length="80.33"/>
+            <lane id="J2_N_0" queueing_time="51.64" queueing_length="103.29"/>
+            <lane id="J3_E_0" queueing_time="13.77" queueing_length="45.90"/>
+        </lanes>
+    </data>
+    <data timestep="1980.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="31.53" queueing_length="78.82"/>
+            <lane id="J2_N_0" queueing_time="50.67" queueing_length="101.34"/>
+            <lane id="J3_E_0" queueing_time="13.51" queueing_length="45.04"/>
+        </lanes>
+    </data>
+    <data timestep="2160.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="29.96" queueing_length="74.90"/>
+            <lane id="J2_N_0" queueing_time="48.15" queueing_length="96.31"/>
+            <lane id="J3_E_0" queueing_time="12.84" queueing_length="42.80"/>
+        </lanes>
+    </data>
+    <data timestep="2340.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="27.05" queueing_length="67.64"/>
+            <lane id="J2_N_0" queueing_time="43.48" queueing_length="86.96"/>
+            <lane id="J3_E_0" queueing_time="11.59" queueing_length="38.65"/>
+        </lanes>
+    </data>
+    <data timestep="2520.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="30.65" queueing_length="76.62"/>
+            <lane id="J2_N_0" queueing_time="49.25" queueing_length="98.51"/>
+            <lane id="J3_E_0" queueing_time="13.13" queueing_length="43.78"/>
+        </lanes>
+    </data>
+    <data timestep="2700.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="31.76" queueing_length="79.40"/>
+            <lane id="J2_N_0" queueing_time="51.04" queueing_length="102.09"/>
+            <lane id="J3_E_0" queueing_time="13.61" queueing_length="45.37"/>
+        </lanes>
+    </data>
+    <data timestep="2880.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.40" queueing_length="16.01"/>
+            <lane id="J2_N_0" queueing_time="10.29" queueing_length="20.58"/>
+            <lane id="J3_E_0" queueing_time="2.74" queueing_length="9.15"/>
+        </lanes>
+    </data>
+    <data timestep="3060.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.84" queueing_length="17.09"/>
+            <lane id="J2_N_0" queueing_time="10.99" queueing_length="21.97"/>
+            <lane id="J3_E_0" queueing_time="2.93" queueing_length="9.76"/>
+        </lanes>
+    </data>
+    <data timestep="3240.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.45" queueing_length="16.13"/>
+            <lane id="J2_N_0" queueing_time="10.37" queueing_length="20.74"/>
+            <lane id="J3_E_0" queueing_time="2.77" queueing_length="9.22"/>
+        </lanes>
+    </data>
+    <data timestep="3420.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.53" queueing_length="16.32"/>
+            <lane id="J2_N_0" queueing_time="10.49" queueing_length="20.98"/>
+            <lane id="J3_E_0" queueing_time="2.80" queueing_length="9.33"/>
+        </lanes>
+    </data>
+    <data timestep="3600.00">
+        <lanes>
+            <lane id="J1_N_0" queueing_time="6.45" queueing_length="16.12"/>
+            <lane id="J2_N_0" queueing_time="10.36" queueing_length="20.73"/>
+            <lane id="J3_E_0" queueing_time="2.76" queueing_length="9.21"/>
+        </lanes>
+    </data>
+</queue-export>
