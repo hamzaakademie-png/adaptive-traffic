@@ -23,7 +23,7 @@
 - [ ] 18 koşu (3 senaryo × 2 mod × 3 seed) tamamlandı; sabit ve adaptif modlarda rota, süre ve başlangıç koşulları birebir aynı
 - [ ] Sonuçlar tablo + grafiklerle (yalnızca ekran görüntüsü değil) ve yüzde iyileşme hesaplarıyla raporlandı
 - [ ] Final raporu (`docs/report.pdf`) tüm 9 zorunlu bölümü eksiksiz içeriyor
-- [ ] Mimari ve veri akışı diyagramı ekip tarafından çizildi *(mevcut `docs/architecture.png` yalnızca geçici taslaktır; teslim öncesi ekip çizimiyle değiştirilmelidir)*
+- [ ]- [x] Mimari ve veri akışı diyagramı ekip tarafından çizildi
 - [ ] Harita, veri kaynağı, üçüncü taraf kütüphaneler ve lisansları (OSM ODbL vb.) belirtildi
 - [ ] `README.md` çalıştırma adımlarını içeriyor ve **grup üyelerinin isimleri veya öğrenci numaraları KESİNLİKLE yok**
 - [ ] Commit geçmişi proje süresince düzenli ve **ekip üyesi sayısına orantılı**
