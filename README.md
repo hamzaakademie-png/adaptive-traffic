@@ -10,37 +10,7 @@ Gerçek bir şehir içi koridordan (OpenStreetMap) türetilen, birbirine bağlı
 
 ![Sistem Mimarisi](docs/architecture.png)
 
-```mermaid
-flowchart LR
-    SUMO["SUMO Simülasyonu<br/>OSM Ağı · J1, J2, J3"]
-    BRIDGE["sumo-bridge<br/>Python 3.11 + TraCI"]
-    K_RAW[("Kafka<br/>traffic.raw")]
-    SPARK["Spark Structured Streaming<br/>10 sn Pencere · 2 sn Watermark"]
-    K_MET[("Kafka<br/>traffic.metrics")]
-    DEC["decision-service<br/>Eşik · N_CONSEC · Hysteresis · MIN_HOLD"]
-    K_CTRL[("Kafka<br/>traffic.control")]
-    K_EVT[("Kafka<br/>traffic.events")]
-    CH[("ClickHouse<br/>traffic: raw, metrics, decisions")]
-    GRAF["Grafana<br/>Canlı Dashboard"]
 
-    SUMO -- "Şerit metrikleri (1 sim-sn)" --> BRIDGE
-    BRIDGE -- "key = tls_id" --> K_RAW
-    K_RAW --> SPARK
-    SPARK -- "Pencere göstergeleri" --> K_MET
-    K_MET --> DEC
-    DEC -- "Plan değişikliği (adaptive)" --> K_CTRL
-    K_CTRL -- "setProgram()" --> BRIDGE
-    BRIDGE -- "Uygulama onayı" --> K_EVT
-    DEC -. "Uygulanmadı kaydı (fixed)" .-> K_EVT
-    BRIDGE -- "Sinyal planı" --> SUMO
-
-    K_RAW -. "Kafka Engine + MV" .-> CH
-    K_MET -. "Kafka Engine + MV" .-> CH
-    K_EVT -. "Kafka Engine + MV" .-> CH
-    CH --> GRAF
-```
-
-Kaynak diyagram dosyaları: [`docs/architecture.mmd`](docs/architecture.mmd) ve [`docs/architecture.png`](docs/architecture.png).
 
 ### Kafka Topic'leri ve Veri Akışı
 
